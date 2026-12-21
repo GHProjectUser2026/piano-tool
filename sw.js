@@ -1,12 +1,12 @@
 // Keeps the whole app on the iPad, so it opens with no internet. scripts/ipad.mjs fills in the
 // version and the files. A newer version is saved whole beside the old one, and takes over the
 // next time the app is opened (see core/ipad.svelte.ts), never while it's in use.
-const VERSION = 'd383ff157525';
+const VERSION = 'f29b92abe278';
 const FILES = [
  "./",
  "./CREDITS.txt",
  "./apple-touch-icon.png",
- "./assets/index-B2s881Lz.js",
+ "./assets/index-DygRxAfK.js",
  "./assets/index-uxuy7dx0.css",
  "./assets/verovio.worker-DVP2Oh7C.js",
  "./assets/vite-browser-external-B7Kf6Cc3.js",
