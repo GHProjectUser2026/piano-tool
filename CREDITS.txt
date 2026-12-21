@@ -1,0 +1,9 @@
+Piano Tool for iPad
+
+It includes:
+- Verovio, music engraving, by the RISM Digital Center: LGPL 3.0. https://www.verovio.org
+  Source: https://github.com/rism-digital/verovio
+- Salamander Grand Piano, recorded by Alexander Holm: CC BY 3.0. See piano/LICENSE.txt
+- Svelte: MIT license. https://svelte.dev
+
+No songs are included. The ones you add stay on your iPad and are never sent anywhere.

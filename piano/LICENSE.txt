@@ -1,0 +1,7 @@
+Piano sound: Salamander Grand Piano V3, a Yamaha C5, recorded by Alexander Holm.
+Licensed under Creative Commons Attribution 3.0 (CC BY 3.0):
+https://creativecommons.org/licenses/by/3.0/
+
+These are the 30 notes (every minor third from A0 to C8, one loudness) that the Tone.js project
+publishes as MP3s at https://tonejs.github.io/audio/salamander/ (see its README there).
+Piano Tool plays them unchanged, shifted up to a semitone and a half for the notes in between.

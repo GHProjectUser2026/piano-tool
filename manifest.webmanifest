@@ -1,0 +1,11 @@
+{
+  "name": "Piano Tool",
+  "short_name": "Piano Tool",
+  "description": "Practice piano from your own scores, with or without the internet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f1f1f",
+  "theme_color": "#1f1f1f",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}
