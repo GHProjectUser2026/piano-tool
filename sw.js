@@ -1,13 +1,14 @@
 // Keeps the whole app on the iPad, so it opens with no internet. scripts/ipad.mjs fills in the
-// version and the files. A newer version is saved whole beside the old one, and takes over the
-// next time the app is opened (see core/ipad.svelte.ts), never while it's in use.
-const VERSION = 'cfab8f6cd4e3';
+// version and the files. A newer version is saved whole beside the old one and then noted as the
+// newest, which is the one the app opens as from then on, never changing while it's in use. That
+// works whichever version of this file is running: browsers can be slow to change over to a new one.
+const VERSION = '4926792333c0';
 const FILES = [
  "./",
  "./CREDITS.txt",
  "./apple-touch-icon.png",
- "./assets/index-BNtzFo_t.js",
- "./assets/index-CrorxvG4.css",
+ "./assets/index-0xt5atW1.css",
+ "./assets/index-B_7pLSfU.js",
  "./assets/verovio.worker-DdOgtWUs.js",
  "./assets/vite-browser-external-CuY0UoaJ.js",
  "./favicon.ico",
@@ -45,27 +46,40 @@ const FILES = [
  "./piano/LICENSE.txt"
 ];
 const PREFIX = 'piano-tool-';
+const NEWEST = 'newest-piano-tool'; // holds the version saved last (core/ipad.svelte.ts reads it too)
+
+const newest = async () => (await (await caches.match('./version', { cacheName: NEWEST }))?.text()) ?? VERSION;
 
 self.addEventListener('install', (event) => {
   // 'reload': past the browser's own store, which could mix an old page with new files.
-  event.waitUntil(caches.open(PREFIX + VERSION).then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(PREFIX + VERSION);
+    await cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })));
+    await (await caches.open(NEWEST)).put('./version', new Response(VERSION)); // only once it's all here
+  })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    for (const name of await caches.keys()) if (name.startsWith(PREFIX) && name !== PREFIX + VERSION) await caches.delete(name);
+    const keep = [PREFIX + VERSION, PREFIX + (await newest())];
+    for (const name of await caches.keys()) if (name.startsWith(PREFIX) && !keep.includes(name)) await caches.delete(name);
     await self.clients.claim();
   })());
 });
 
+// Asked by versions of the app from before the newest was noted.
 self.addEventListener('message', (event) => event.data === 'take over' && self.skipWaiting());
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== location.origin) return;
   event.respondWith((async () => {
-    const cache = await caches.open(PREFIX + VERSION);
-    const saved = await cache.match(event.request.mode === 'navigate' ? './' : event.request, { ignoreSearch: true });
-    return saved ?? fetch(event.request);
+    const wanted = event.request.mode === 'navigate' ? './' : event.request;
+    // Opened before a newer version was saved, the app can still ask for files only the older one has.
+    for (const version of [await newest(), VERSION]) {
+      const saved = await caches.match(wanted, { cacheName: PREFIX + version, ignoreSearch: true });
+      if (saved) return saved;
+    }
+    return (await caches.match(wanted, { ignoreSearch: true })) ?? fetch(event.request);
   })());
 });
