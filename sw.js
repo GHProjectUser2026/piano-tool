@@ -2,15 +2,15 @@
 // version and the files. A newer version is saved whole beside the old one and then noted as the
 // newest, which is the one the app opens as from then on, never changing while it's in use. That
 // works whichever version of this file is running: browsers can be slow to change over to a new one.
-const VERSION = '40ee8ea236e7';
+const VERSION = 'db7340bbe886';
 const FILES = [
  "./",
  "./CREDITS.txt",
  "./apple-touch-icon.png",
- "./assets/index-DoihYMrS.css",
- "./assets/index-V2bDnuCY.js",
- "./assets/verovio.worker-DdOgtWUs.js",
- "./assets/vite-browser-external-CuY0UoaJ.js",
+ "./assets/index-Da1NiqGU.css",
+ "./assets/index-FmNYPHZj.js",
+ "./assets/verovio.worker-J79ekZa9.js",
+ "./assets/vite-browser-external-DV68E8Hf.js",
  "./favicon.ico",
  "./manifest.webmanifest",
  "./piano/A0.mp3",
