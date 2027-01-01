@@ -1,6 +1,6 @@
 {
-  "name": "Piano Tool",
-  "short_name": "Piano Tool",
+  "name": "Piano Player",
+  "short_name": "Piano Player",
   "description": "Practice piano from your own scores, with or without the internet.",
   "start_url": "./",
   "scope": "./",

@@ -1,4 +1,4 @@
-Piano Tool for iPad
+Piano Player for iPad
 
 It includes:
 - Verovio, music engraving, by the RISM Digital Center: LGPL 3.0. https://www.verovio.org

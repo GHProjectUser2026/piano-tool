@@ -1,0 +1,1 @@
+import{t as e}from"./verovio.worker-BnWBb0a1.js";var t=/* @__PURE__ */ e(((e,t)=>{t.exports={}}));export default t();
